@@ -1,6 +1,6 @@
 {
   "name": "pairharbor-mcp",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "mcpName": "io.github.AminHA1248/pairharbor-mcp",
   "description": "MCP server for PairHarbor: your skill cloud, workspaces, projects and tasks as tools for Claude Code, Claude Desktop and other MCP clients. Ships the reference PM planner and a worker loop that runs your assigned tasks on your own machine.",
   "keywords": [

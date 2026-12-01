@@ -11,9 +11,11 @@
 // main repository stays private; only what git tracks under mcp/ crosses
 // over, as one commit per run, so none of its history does.
 //
-// Run it after pushing a change to mcp/, and after each release. It refuses
-// to run while mcp/ has uncommitted changes: the public copy should always
-// equal a commit of the main repository.
+// GitHub Actions runs it on every push to main that touches mcp/
+// (.github/workflows/mirror-mcp.yml, through a deploy key set as
+// MIRROR_REMOTE plus GIT_SSH_COMMAND); by hand it uses your own GitHub
+// sign-in. It refuses to run while mcp/ has uncommitted changes: the public
+// copy should always equal a commit of the main repository.
 
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
@@ -21,7 +23,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const PUBLIC_REPO = "https://github.com/AminHA1248/pairharbor-mcp.git";
+const PUBLIC_REPO = process.env.MIRROR_REMOTE || "https://github.com/AminHA1248/pairharbor-mcp.git";
 // GitHub's no-reply address for the account: the only address that should
 // ever appear in the public history.
 const AUTHOR_NAME = "Amin";
@@ -69,7 +71,6 @@ try {
       "-c", `user.email=${AUTHOR_EMAIL}`,
       "commit", "--quiet",
       "-m", `pairharbor-mcp ${version} (source ${source})`,
-      "-m", "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
     );
     git(work, "branch", "-M", "main");
     git(work, "push", "--quiet", "origin", "main");

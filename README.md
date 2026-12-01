@@ -217,8 +217,10 @@ take ready-made skills, which Claude Code is perfectly capable of drafting.
 This code is developed in PairHarbor's main repository, as its `mcp/`
 folder, and released from there.
 [github.com/AminHA1248/pairharbor-mcp](https://github.com/AminHA1248/pairharbor-mcp)
-is the public copy of that folder: `node scripts/mirror-public.mjs --push`
-copies the committed files across, one commit per run. Issues and pull
+is the public copy of that folder: a GitHub Actions job copies the
+committed files across on every push that changes them, one commit per run
+(`node scripts/mirror-public.mjs --push` is the same step by hand). Issues
+and pull
 requests are welcome there; accepted changes are applied in the main
 repository and arrive with the next copy.
 

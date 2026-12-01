@@ -2,9 +2,12 @@
   "mcpServers": {
     "pairharbor": {
       "command": "npx",
-      "args": ["-y", "pairharbor-mcp@0.5.7"],
+      "args": [
+        "-y",
+        "pairharbor-mcp@0.5.8"
+      ],
       "env": {
-        "PAIRHARBOR_TOKEN": "${user_config.pairharbor_token}"
+        "CLAUDE_PLUGIN_OPTION_PAIRHARBOR_TOKEN": "${user_config.pairharbor_token}"
       }
     }
   }

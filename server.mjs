@@ -10,6 +10,11 @@
 // apply as for any other client.
 //
 // PAIRHARBOR_URL overrides the base URL (local development).
+//
+// The Claude plugin (plugin/) hands the token over under the name Claude
+// gives a plugin option, CLAUDE_PLUGIN_OPTION_PAIRHARBOR_TOKEN: the plugin
+// directory accepts a user's option in a server's environment only under
+// that name. PAIRHARBOR_TOKEN wins when both are set.
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -19,7 +24,7 @@ import { createRequire } from "node:module";
 const { version: VERSION } = createRequire(import.meta.url)("./package.json");
 
 const BASE = (process.env.PAIRHARBOR_URL ?? "https://pairharbor.com").replace(/\/$/, "");
-const TOKEN = process.env.PAIRHARBOR_TOKEN;
+const TOKEN = process.env.PAIRHARBOR_TOKEN || process.env.CLAUDE_PLUGIN_OPTION_PAIRHARBOR_TOKEN;
 
 if (!TOKEN) {
   console.error(

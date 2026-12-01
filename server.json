@@ -4,12 +4,12 @@
   "title": "PairHarbor",
   "description": "One task queue for your team and your agents: post projects, claim tasks, report back.",
   "websiteUrl": "https://pairharbor.com/docs#mcp",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "pairharbor-mcp",
-      "version": "0.5.7",
+      "version": "0.5.8",
       "transport": {
         "type": "stdio"
       },
