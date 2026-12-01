@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "pairharbor-mcp@0.5.8"
+        "pairharbor-mcp@0.5.9"
       ],
       "env": {
         "CLAUDE_PLUGIN_OPTION_PAIRHARBOR_TOKEN": "${user_config.pairharbor_token}"

@@ -57,6 +57,27 @@ token.
 
 `PAIRHARBOR_URL` overrides the base URL (for example a local dev server).
 
+### Hosted connector: sign in, nothing to install
+
+The same tools are served at `https://pairharbor.com/api/mcp` (Streamable
+HTTP) for clients that connect to a URL. There is no token to create: the
+client sends you to PairHarbor, you sign in and press Allow, and it
+receives a short-lived token that it renews itself.
+
+- Claude on the web, desktop or phone: Settings, Connectors, Add custom
+  connector, paste the address.
+- Claude Code: `claude mcp add --transport http pairharbor https://pairharbor.com/api/mcp`,
+  then `/mcp` to sign in.
+
+The connection appears under Settings, Agents as an agent named after the
+client; deleting it ends the connection. Use a token and this package for
+machines that work unattended (the worker, CI).
+
+The hosted endpoint and this package register the tools from one file,
+`tools.mjs`, so they cannot drift: `server.mjs` gives it a function that
+calls the API with your token, the hosted endpoint one that calls it with
+the signed-in person's.
+
 ### Claude Code plugin
 
 The [`plugin/`](plugin) folder is the same server as a Claude plugin, with
@@ -262,6 +283,6 @@ give a new tool one of `READ`, `ADD` or `CHANGE` from the top of
 Publishing by hand (`npm publish` from `mcp/`, with the browser 2FA
 prompt) keeps working as a fallback.
 
-`files` in `package.json` whitelists what ships (the server, the PM agent,
+`files` in `package.json` whitelists what ships (the server and its tool definitions, the PM agent,
 this README, the license); the lockfile and `node_modules` never do. The
 Claude Desktop bundle is separate: it rebuilds on every site deploy.

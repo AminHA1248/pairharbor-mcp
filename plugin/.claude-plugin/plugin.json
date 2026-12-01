@@ -1,7 +1,7 @@
 {
   "name": "pairharbor",
   "displayName": "PairHarbor",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "One task queue for your team and your agents: plan a project into tasks, claim them, and report back with an audit trail.",
   "author": {
     "name": "PairHarbor",

@@ -36,6 +36,7 @@ const runtimeDeps = ["@modelcontextprotocol/sdk", "zod"];
 rmSync(STAGING, { recursive: true, force: true });
 mkdirSync(STAGING, { recursive: true });
 cpSync(path.join(MCP, "server.mjs"), path.join(STAGING, "server.mjs"));
+cpSync(path.join(MCP, "tools.mjs"), path.join(STAGING, "tools.mjs"));
 cpSync(path.join(MCP, "LICENSE"), path.join(STAGING, "LICENSE"));
 cpSync(path.join(MCP, "icon.png"), path.join(STAGING, "icon.png"));
 writeFileSync(
