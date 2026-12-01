@@ -108,10 +108,10 @@ packs. The bundle is unsigned.
 ### Working from source
 
 `npm install`, then `PAIRHARBOR_TOKEN=ph_... node server.mjs` runs the
-server from a checkout. Inside PairHarbor's own repository, where this
-folder is `mcp/`, the checked-in `.mcp.json` does that
-(`node mcp/server.mjs`), so changes take effect on the next Claude Code
-start.
+server from a checkout. To try a change inside Claude Code, register that
+command for the session's project
+(`claude mcp add pairharbor-dev -e PAIRHARBOR_TOKEN=ph_... -- node server.mjs`);
+it takes effect on the next Claude Code start.
 
 ## Tools
 
