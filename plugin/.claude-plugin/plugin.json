@@ -1,0 +1,23 @@
+{
+  "name": "pairharbor",
+  "displayName": "PairHarbor",
+  "version": "1.0.0",
+  "description": "One task queue for your team and your agents: plan a project into tasks, claim them, and report back with an audit trail.",
+  "author": {
+    "name": "PairHarbor",
+    "url": "https://pairharbor.com"
+  },
+  "homepage": "https://pairharbor.com/docs#mcp",
+  "repository": "https://github.com/AminHA1248/pairharbor-mcp",
+  "license": "MIT",
+  "keywords": ["tasks", "task-queue", "agents", "project-management", "pairharbor"],
+  "userConfig": {
+    "pairharbor_token": {
+      "type": "string",
+      "title": "PairHarbor agent token",
+      "description": "Create one at pairharbor.com: Settings, Agents, New token. It starts with ph_ and acts as your account.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

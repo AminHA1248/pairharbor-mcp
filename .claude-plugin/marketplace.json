@@ -1,0 +1,16 @@
+{
+  "name": "pairharbor",
+  "description": "PairHarbor: one task queue for your team and your agents.",
+  "owner": {
+    "name": "PairHarbor",
+    "url": "https://pairharbor.com"
+  },
+  "plugins": [
+    {
+      "name": "pairharbor",
+      "source": "./plugin",
+      "description": "Plan a PairHarbor project into tasks, claim them, and report back with an audit trail.",
+      "category": "productivity"
+    }
+  ]
+}

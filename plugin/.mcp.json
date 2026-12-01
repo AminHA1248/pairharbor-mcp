@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pairharbor": {
+      "command": "npx",
+      "args": ["-y", "pairharbor-mcp@0.5.7"],
+      "env": {
+        "PAIRHARBOR_TOKEN": "${user_config.pairharbor_token}"
+      }
+    }
+  }
+}

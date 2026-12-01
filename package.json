@@ -1,0 +1,50 @@
+{
+  "name": "pairharbor-mcp",
+  "version": "0.5.7",
+  "mcpName": "io.github.AminHA1248/pairharbor-mcp",
+  "description": "MCP server for PairHarbor: your skill cloud, workspaces, projects and tasks as tools for Claude Code, Claude Desktop and other MCP clients. Ships the reference PM planner and a worker loop that runs your assigned tasks on your own machine.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pairharbor",
+    "claude",
+    "agents"
+  ],
+  "homepage": "https://pairharbor.com/docs#mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AminHA1248/pairharbor-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AminHA1248/pairharbor-mcp/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pairharbor-mcp": "server.mjs",
+    "pairharbor-pm-agent": "examples/pm-agent.mjs",
+    "pairharbor-worker": "worker/worker.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "examples/pm-agent.mjs",
+    "worker/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "version": "node scripts/sync-server-json.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.123.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
