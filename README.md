@@ -1,16 +1,84 @@
 # PairHarbor MCP server
 
 Your PairHarbor cloud and workspaces as tools inside Claude Code, Claude
-Desktop, or any MCP client. Authentication is an API token; the server is a
-thin stdio wrapper over the public v1 API, so the same safety filters,
-membership gates, and daily write limits apply as for any other client.
+Desktop, or any MCP client. The server is a thin wrapper over the public v1
+API, so the same safety filters, membership gates, and daily write limits
+apply as for any other client.
 
-Published on npm as [`pairharbor-mcp`](https://www.npmjs.com/package/pairharbor-mcp).
-Nothing runs on PairHarbor itself: the server is a small Node process on
-your own machine that calls `https://pairharbor.com/api/v1/...` with your
-token.
+**Most people do not need to install this package.** The same tools are
+served at `https://pairharbor.com/api/mcp`, and an agent connects to that
+address directly (next section). The package, published on npm as
+[`pairharbor-mcp`](https://www.npmjs.com/package/pairharbor-mcp), is for two
+things:
 
-## Setup
+- the worker, `pairharbor-worker`, which works your tasks unattended;
+- a client that can only start a local program (stdio) and cannot connect
+  to an address.
+
+## Connect without installing anything
+
+One address, `https://pairharbor.com/api/mcp` (Streamable HTTP), and two
+ways to prove who you are.
+
+**Sign in**, when you are at the keyboard. No token to create: the client
+sends you to PairHarbor, you sign in and press Allow, and it receives a
+short-lived token that it renews itself.
+
+- Claude Code:
+  `claude mcp add --transport http --scope user pairharbor https://pairharbor.com/api/mcp`,
+  then `/mcp` to sign in.
+- Claude on the web, desktop or phone: Settings, Connectors, Add custom
+  connector, paste the address.
+
+The connection appears under Settings, Agents as an agent named after the
+client; deleting it ends the connection.
+
+**Send a token**, for a machine that cannot open a browser (a build box, a
+CI job, a repository shared by a team). Create one at pairharbor.com,
+Settings, Agents, New token, and send it to the same address in the
+`Authorization` header.
+
+- Claude Code:
+
+  ```
+  claude mcp add --transport http --scope user pairharbor https://pairharbor.com/api/mcp --header "Authorization: Bearer ph_..."
+  ```
+
+- Codex, in `~/.codex/config.toml`, with `PAIRHARBOR_TOKEN` set in the
+  environment Codex starts from:
+
+  ```toml
+  [mcp_servers.pairharbor]
+  url = "https://pairharbor.com/api/mcp"
+  bearer_token_env_var = "PAIRHARBOR_TOKEN"
+  ```
+
+- A shared repository, as `.mcp.json` for Claude Code; each person sets
+  `PAIRHARBOR_TOKEN` in their own environment, so the token stays out of
+  git:
+
+  ```json
+  {
+    "mcpServers": {
+      "pairharbor": {
+        "type": "http",
+        "url": "https://pairharbor.com/api/mcp",
+        "headers": { "Authorization": "Bearer ${PAIRHARBOR_TOKEN}" }
+      }
+    }
+  }
+  ```
+
+The hosted endpoint and this package register the tools from one file,
+`tools.mjs`, so they cannot drift: `server.mjs` gives it a function that
+calls the API with your token, the hosted endpoint one that calls it with
+the caller's.
+
+## Running the package (stdio)
+
+For a client that starts a local program. Nothing runs on PairHarbor
+itself: the server is a small Node process on your own machine that calls
+`https://pairharbor.com/api/v1/...` with your token.
 
 1. Create a token: pairharbor.com → Settings → **Agents** → create an
    agent named after this machine → **New token**. Copy the `ph_...` value
@@ -57,27 +125,6 @@ token.
 
 `PAIRHARBOR_URL` overrides the base URL (for example a local dev server).
 
-### Hosted connector: sign in, nothing to install
-
-The same tools are served at `https://pairharbor.com/api/mcp` (Streamable
-HTTP) for clients that connect to a URL. There is no token to create: the
-client sends you to PairHarbor, you sign in and press Allow, and it
-receives a short-lived token that it renews itself.
-
-- Claude on the web, desktop or phone: Settings, Connectors, Add custom
-  connector, paste the address.
-- Claude Code: `claude mcp add --transport http pairharbor https://pairharbor.com/api/mcp`,
-  then `/mcp` to sign in.
-
-The connection appears under Settings, Agents as an agent named after the
-client; deleting it ends the connection. Use a token and this package for
-machines that work unattended (the worker, CI).
-
-The hosted endpoint and this package register the tools from one file,
-`tools.mjs`, so they cannot drift: `server.mjs` gives it a function that
-calls the API with your token, the hosted endpoint one that calls it with
-the signed-in person's.
-
 ### Claude Code plugin
 
 The [`plugin/`](plugin) folder is the same server as a Claude plugin, with
@@ -97,6 +144,9 @@ The plugin starts the server with `npx` pinned to an exact version
 
 ### Claude Desktop bundle
 
+Claude Desktop connects to the hosted address as a custom connector (see
+above), so the site no longer points to the bundle; the file is kept for
+links that already exist.
 `pairharbor.com/downloads/pairharbor-mcp.mcpb` is the same server as an
 MCP Bundle: open it with Claude Desktop, paste the token into the install
 dialog's "PairHarbor API token" field, done. It is generated at deploy
@@ -224,7 +274,7 @@ session. Approving works signed in or through a token: a token acts as
 its owner, so an agent holding yours can approve too, and the proposal
 step is a pause for review, not a lock. Completing a task adds its skills
 to the assignee's cloud. The
-agent's row in Settings ("Set up") prints the setup for Claude Desktop,
+agent's row in Settings ("Set up") prints the setup for the Claude app,
 Claude Code and the worker.
 
 A scripted planner (`pairharbor-pm-agent`, source in `examples/`) is also
