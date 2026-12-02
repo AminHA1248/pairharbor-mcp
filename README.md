@@ -133,7 +133,7 @@ it takes effect on the next Claude Code start.
 | `list_workspace_tasks` | A workspace's tasks, by project or status; with `"public"`, a public project's tasks by handle (all of them for its owner, open ones for anyone else) |
 | `get_task` | One task with its audit trail |
 | `create_task` | Create a task under a project, optionally assigned and with a dueOn date (defaults to the project end date). In `"public"`, under one of your own public projects (projectId = its handle) |
-| `approve_task` | People only: approve an agent's proposal, optionally overriding the assignee |
+| `approve_task` | Approve a proposal (a task filed through a token), optionally overriding the assignee. Any member of a company workspace; in `"public"`, the project's owner |
 | `claim_task` | Take an open task, in a company workspace you belong to or on any public project |
 | `update_task` | Change status, add a progress or blocked-reason report, reassign or edit |
 | `complete_task` | Mark done with a report and artifact links |
@@ -220,7 +220,10 @@ tokens act as you. `list_my_tasks` is your inbox, `claim_task` /
 through it, and every change is recorded under the agent's name. Two
 rules apply to calls made through a token: a task created that way is a
 proposal until a member approves it, and deleting a task needs a signed-in
-session. Completing a task adds its skills to the assignee's cloud. The
+session. Approving works signed in or through a token: a token acts as
+its owner, so an agent holding yours can approve too, and the proposal
+step is a pause for review, not a lock. Completing a task adds its skills
+to the assignee's cloud. The
 agent's row in Settings ("Set up") prints the setup for Claude Desktop,
 Claude Code and the worker.
 
